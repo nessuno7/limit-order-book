@@ -1,8 +1,7 @@
 # limit-order-book
 
 A matching engine (the core of an exchange) in C++20, with a Python
-reference implementation, a zero-allocation order book, and a
-market-making backtester that replays real NASDAQ data (LOBSTER).
+reference implementation and a zero-allocation order book.
 
 Both engines run three markets behind one interface: continuous trading,
 uniform-price call auctions and pay-as-bid call auctions. They support
@@ -14,11 +13,9 @@ limit and market orders, GTC/IOC/FOK, cancel and modify.
 |---|---|
 | [`cpp_engine/fast/FastBook.h`](cpp_engine/fast/FastBook.h) | The low-latency book: a flat price ladder with a bitmap scan, intrusive FIFO queues, an object pool and an open-addressing id index. No allocation after construction. |
 | [`cpp_engine/fuzz/fuzz.cpp`](cpp_engine/fuzz/fuzz.cpp), [`harness/ReferenceBook.h`](cpp_engine/harness/ReferenceBook.h) | How it is proven correct: differential fuzzing against a deliberately naive oracle. |
-| [`cpp_engine/backtest/SimExchange.h`](cpp_engine/backtest/SimExchange.h) | The backtester's exchange: exact queue position from order ids, and when a historical message fills one of our orders. |
 | [`results/`](results/README.md) | Every number below, with the command that regenerates it. |
 
-The full design is in **[DESIGN.md](DESIGN.md)**; what comes next is in
-**[ROADMAP.md](ROADMAP.md)**.
+The full design is in **[DESIGN.md](DESIGN.md)**.
 
 ## Highlights
 
@@ -41,10 +38,6 @@ The full design is in **[DESIGN.md](DESIGN.md)**; what comes next is in
 - **Testing by invariant found bugs that 124 passing example tests missed,**
   including a fill-or-kill search that leaked state between branches, so a
   batch that could fill traded **nothing**.
-- **The backtester replays a full LOBSTER day at 11.6M messages/s,** with
-  exact queue position and separate order-entry and market-data latency.
-  Its rebuilt book matches LOBSTER's own snapshot at the touch on all
-  269,748 messages.
 
 ## Correctness
 
@@ -261,13 +254,11 @@ cpp_engine/                    # C++20: the engine and everything built on it
 ├── harness/                   # ReferenceBook oracle, OpGenerator, adapters
 ├── fuzz/                      # differential fuzzer + mutation check
 ├── bench/                     # micro, replay, latency and Google benchmarks; sampling profiler
-├── backtest/                  # Backtester, SimExchange, StrategyView, LOBSTER feed + day cache
 └── tests/                     # dependency-free test suite
 
 python_engine/                 # the reference engine, same structure and semantics
 tests/                         # Python example, edge-case and invariant tests
 benchmark/                     # Python micro-benchmark and the Python-vs-C++ replay
-ui/                            # localhost backtest viewer (standard-library Python)
 results/                       # committed benchmark and fuzz outputs (see results/README.md)
 out/                           # regenerated scratch output, not committed
 ```
@@ -311,19 +302,7 @@ mingw32-make latency                   # latency distributions -> results/latenc
 mingw32-make profile PROFILE_IMPL=engine   # perf on Linux, sampling profiler on Windows
 mingw32-make bench                     # micro-benchmark -> results/cpp_microbench.json
 mingw32-make replay                    # replayer used by benchmark/compare.py
-mingw32-make backtest                  # market-making backtester (BT_ARGS= for options)
-mingw32-make ui                        # backtest viewer on http://127.0.0.1:8765
 ```
-
-`make ui` builds `lob_backtest` and starts `ui/server.py`, which uses only the
-Python standard library. The page runs backtests on the synthetic flows or on
-any LOBSTER day in `data/lobster/`, with the quote size, position limit,
-order-entry and market-data latency, fees and markout horizon set in the form.
-It plots the touch with our quotes and fills, the position and the PnL, and
-can overlay runs to compare them. Every run is kept in `out/backtests/`
-(summary.json, series.csv, fills.csv). Zooming in re-runs that window on the
-server and samples it finely, since a replay is deterministic and takes tens
-of milliseconds. The run, the compared runs and the zoom are kept in the URL.
 
 Google Benchmark builds through CMake (it is fetched, so it is opt-in):
 
