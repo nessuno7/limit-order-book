@@ -1,0 +1,77 @@
+{
+  "params": {
+    "seed": 42,
+    "n_orders": 10000,
+    "buy_price_range": [
+      80,
+      99
+    ],
+    "sell_price_range": [
+      101,
+      120
+    ],
+    "match_price": 100,
+    "qty_range": [
+      1,
+      20
+    ],
+    "n_warmup": 200
+  },
+  "results": [
+    {
+      "workload": "insert_no_match",
+      "n": 20000,
+      "mean_us": 6.675,
+      "p50_us": 6.5,
+      "p95_us": 7.1,
+      "p99_us": 8.6,
+      "max_us": 294.9,
+      "throughput_kops_per_sec": 149.8,
+      "peak_memory_bytes": 1501216
+    },
+    {
+      "workload": "submit_match_1v1",
+      "n": 10000,
+      "mean_us": 15.196,
+      "p50_us": 15.0,
+      "p95_us": 15.7,
+      "p99_us": 19.5,
+      "max_us": 56.3,
+      "throughput_kops_per_sec": 65.8,
+      "peak_memory_bytes": 2433364
+    },
+    {
+      "workload": "submit_sweep",
+      "n": 20,
+      "mean_us": 578.795,
+      "p50_us": 551.0,
+      "p95_us": 1130.1,
+      "p99_us": 1130.1,
+      "max_us": 1130.1,
+      "throughput_kops_per_sec": 1.7,
+      "peak_memory_bytes": 41796
+    },
+    {
+      "workload": "cancel",
+      "n": 10000,
+      "mean_us": 6.772,
+      "p50_us": 6.6,
+      "p95_us": 7.1,
+      "p99_us": 10.6,
+      "max_us": 132.6,
+      "throughput_kops_per_sec": 147.7,
+      "peak_memory_bytes": 6913956
+    },
+    {
+      "workload": "best_price",
+      "n": 10000,
+      "mean_us": 1.749,
+      "p50_us": 1.7,
+      "p95_us": 1.8,
+      "p99_us": 2.0,
+      "max_us": 11.5,
+      "throughput_kops_per_sec": 571.7,
+      "peak_memory_bytes": 365884
+    }
+  ]
+}

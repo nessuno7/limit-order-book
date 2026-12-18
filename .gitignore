@@ -8,3 +8,24 @@ cpp_engine/build/
 cmake-build-*/
 .idea/
 .idea.backup-*/
+
+# Local bug audit (not shared)
+PYTHON_ENGINE_BUGS.md
+
+# Python bytecode
+__pycache__/
+
+# Regenerated scratch output: replay workloads and trade dumps
+# (benchmark/compare.py), backtest viewer runs (ui/server.py).
+# Results worth keeping are committed under results/.
+out/
+
+# CMake build with Google Benchmark (-DLOB_GBENCH=ON)
+build-gbench/
+
+# Local backtester plan (not shared)
+BACKTESTER_PLAN.md
+
+# LOBSTER and other market data (large, downloaded separately)
+data/
+LOBSTER_SampleFile_*.zip
